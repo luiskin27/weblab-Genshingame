@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Jumper</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('/static/img/menu-background.jpg') center/cover no-repeat;
+            z-index: -2;
+        }
+        #gameScreen::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('/static/img/background.png') center/cover no-repeat;
+            z-index: -1;
+        }
+        #gameCanvas {
+            width: 1200px;
+            height: 600px;
+            border: 6px solid #ffd700;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            margin: 20px auto;
+            display: block;
+        }
+
+
+      
+
+    </style>
+</head>
+<body>
+    <div id="startScreen" class="screen active">
+        <div class="container">
+            <h1>STAR JUMPER</h1>
+            <input type="text" id="playerName" placeholder="Введи имя" required>
+            <div class="difficulty-selection">
+                <button class="difficulty-btn active" data-difficulty="easy">Лёгкий</button>
+                <button class="difficulty-btn" data-difficulty="medium">Средний</button>
+                <button class="difficulty-btn" data-difficulty="hard">Сложный</button>
+            </div>
+            <button id="startButton" disabled>Начать игру</button>
+            <button id="leaderboardBtn">Доска лидеров</button>
+           
+        </div>
+    </div>
+
+    <div id="gameScreen" class="screen">
+        <canvas id="gameCanvas" width="1200" height="600"></canvas>
+        <div class="score-display">Звёзд: <span id="starCount">0</span></div>
+    </div>
+
+    <div id="gameOverScreen" class="screen">
+        <div class="container game-over-container">
+            <h2>Игра окончена!</h2>
+            <p>Вы собрали <span id="finalStars">0</span> звёзд</p>
+            <button id="leaderboardFromGameOver">Доска лидеров</button>
+            <button id="mainMenuBtn">В главное меню</button>
+        </div>
+    </div>
+
+    <script src="/static/js/game.js"></script>
+    <script>
+        document.getElementById('leaderboardFromGameOver')?.addEventListener('click', () => {
+            window.location.href = '/leaderboard/';
+        });
+    </script>
+</body>
+</html>

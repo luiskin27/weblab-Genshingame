@@ -1,0 +1,19 @@
+
+<div class="menu">
+    <h1>STAR JUMPER</h1>
+    <input type="text" id="playerName" placeholder="Введи имя">
+    <div class="levels">
+        <button onclick="start('easy')">Лёгкий</button>
+        <button onclick="start('medium')">Средний</button>
+        <button onclick="start('hard')">Сложный</button>
+    </div>
+    <button onclick="location.href='/leaderboard/'">Доска лидеров</button>
+</div>
+
+<script>
+function start(level) {
+    const name = document.getElementById('playerName').value.trim();
+    if (!name) return alert('Введи имя!');
+    alert(`Запусти в CMD:\npython core/pygame_game.py ${level}`);
+}
+</script>

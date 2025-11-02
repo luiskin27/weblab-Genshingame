@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лидерборд</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        table { width: 90%; margin: 40px auto; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: center; border: 1px solid #ffd700; }
+        th { background: #333; color: #ffd700; }
+        tr:nth-child(even) { background: rgba(255,255,255,0.05); }
+        input.edit-name { background: transparent; border: none; font-size:large ; color:rgb(0, 0, 0); text-align: center; width: 100%; }
+        input.edit-name:focus { outline: 2px solid #ffd700; }
+        .delete-btn { background: #ff4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+        .delete-btn:hover { background: #ff2222; }
+        .container {
+            width: 100%;
+            height: 100%;
+            background: url('/static/img/gameoverBG.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+          
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ЛИДЕРБОРД</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Игрок</th>
+                    <th>Звёзды</th>
+                    <th>Сложность</th>
+                    <th>Дата</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody id="scoresBody">
+                <tr><td colspan="6">Загрузка...</td></tr>
+            </tbody>
+        </table>
+        <button onclick="window.location.href='/'">В меню</button>
+    </div>
+
+    <!-- ВАЖНО: ПОДКЛЮЧАЕМ JS -->
+    <script src="/static/js/leaderboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+* {
+     margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body { 
+    background-image: url('/core/static/img/background.png');
+     
+    font-family: Arial;
+     text-align: center; 
+    }
+
+
+.container { 
+    
+    padding: 50px; 
+    background-image: url('/core/static/img/menu-background.jpg');
+}
+
+h1 { 
+    font-size: 48px; 
+    margin: 30px; 
+}
+
+input { 
+    padding: 12px; 
+    width: 250px;
+     font-size: 18px;
+      margin: 15px; 
+    }
+
+button {
+    padding: 15px 30px; 
+    margin: 10px; 
+    font-size: 18px;
+    background: #4CAF50; 
+    color: white; 
+    border: none; 
+    border-radius: 10px;
+     cursor: pointer;
+}
+
+button:disabled { 
+    background: #666;
+     cursor: not-allowed; }
+
+.difficulty-btn.active { 
+    background: #ff9800; }
+
+.screen { 
+    color: white;
+    display: none; 
+    background-image: url(/core/static/img/background.png);
+}
+
+.screen.active { 
+    display: block; 
+}
+
+canvas {
+     border: 3px solid #333;
+      margin: 20px auto;
+       display: block; 
+    }
+.score-display { 
+    position: absolute; 
+    top: 20px;
+     right: 20px; 
+     font-size: 24px; 
+    }
+
+.game-over-container {
+    background: rgba(0, 0, 0, 0.85);
+    border: 3px solid #ff4444;
+    padding: 2.5rem;
+}
+
+.game-over-container h2 {
+    color: #ff4444;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+/* ДОБАВЬ В КОНЕЦ ФАЙЛА */
+.ground-shadow {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 30px;
+    background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+    pointer-events: none;
+}
